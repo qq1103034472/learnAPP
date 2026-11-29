@@ -1,19 +1,13 @@
 <!doctype html>
 <html lang="zh-CN">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>理综学习通关</title>
-  <style>
-    :root{--bg:#f4f7f6;--panel:#fff;--green:#287d61;--dark:#18352c;--gold:#d59b3b;--line:#dfe7e3}*{box-sizing:border-box}body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Microsoft YaHei",sans-serif;background:var(--bg);color:#24352f}header{padding:22px max(20px,calc((100vw - 1100px)/2));background:var(--dark);color:#fff}header h1{margin:0 0 6px;font-size:24px}header p{margin:0;color:#bdd4ca}.layout{max-width:1100px;margin:auto;padding:20px;display:grid;grid-template-columns:260px 1fr;gap:18px}.panel{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px}.progress{height:8px;background:#edf2ef;border-radius:99px;overflow:hidden;margin:10px 0}.progress i{display:block;height:100%;background:var(--green)}.subject{width:100%;border:0;border-bottom:1px solid var(--line);background:#fff;padding:12px 8px;text-align:left;color:#365149;cursor:pointer}.subject.active{color:var(--green);font-weight:700}.task{border:1px solid var(--line);border-radius:12px;padding:16px;margin-bottom:12px}.task.locked{opacity:.55}.task h3{margin:0 0 8px}.meta{color:#718078;font-size:13px}.actions{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}button.primary{border:0;border-radius:8px;background:var(--green);color:#fff;padding:9px 13px;cursor:pointer}button.secondary{border:1px solid var(--line);border-radius:8px;background:#fff;color:#365149;padding:9px 13px;cursor:pointer}.detail{margin-top:12px;padding-top:12px;border-top:1px dashed var(--line);display:none}.detail.open{display:block}.badge{display:inline-block;padding:3px 7px;border-radius:99px;background:#edf6f1;color:var(--green);font-size:12px}.recording{color:#a82d35}@media(max-width:760px){.layout{grid-template-columns:1fr}}
-  </style>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#18352c"><title>数学理综背诵通关</title>
+<style>
+:root{--bg:#f4f7f6;--panel:#fff;--green:#287d61;--dark:#18352c;--line:#dfe7e3;--muted:#718078;--red:#a34242}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:#24352f;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Microsoft YaHei",sans-serif}header{background:var(--dark);color:white;padding:22px max(18px,calc((100vw - 1060px)/2))}h1{font-size:23px;margin:0 0 7px}header p{margin:0;color:#bdd4ca}.layout{max-width:1060px;margin:auto;padding:18px;display:grid;grid-template-columns:230px minmax(0,1fr);gap:16px}.panel,.card{background:var(--panel);border:1px solid var(--line);border-radius:13px;padding:16px}.subject{width:100%;border:0;border-bottom:1px solid var(--line);background:white;padding:12px 8px;text-align:left;color:#365149;font-size:15px;cursor:pointer}.subject.active{color:var(--green);font-weight:700}.topline{display:flex;justify-content:space-between;align-items:center;gap:12px}.muted{color:var(--muted);font-size:13px}.progress{height:7px;background:#edf2ef;border-radius:20px;overflow:hidden;margin:9px 0}.progress i{display:block;height:100%;background:var(--green)}.card{margin-bottom:13px}.card h2{font-size:18px;margin:8px 0}.tag{display:inline-block;background:#edf6f1;color:var(--green);padding:4px 8px;border-radius:20px;font-size:12px}.content{background:#f8faf9;border-radius:9px;padding:12px;line-height:1.75;white-space:pre-line;margin:12px 0}.checks{line-height:1.9}.checks label{display:block}.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}button{font:inherit;cursor:pointer}.btn{border:1px solid var(--line);border-radius:8px;background:#fff;color:#365149;padding:9px 12px}.btn.primary{background:var(--green);color:white;border-color:var(--green)}.btn.stop{background:var(--red);color:white;border-color:var(--red)}button:disabled{opacity:.5;cursor:not-allowed}.audio{width:100%;margin-top:10px}.hidden{display:none}.record-info{margin-top:8px;font-size:13px;color:var(--muted)}.howto{font-size:13px;line-height:1.6;background:#f8faf9;padding:12px;border-radius:9px;margin-bottom:12px}@media(max-width:700px){.layout{grid-template-columns:1fr;padding:12px}.panel{padding:12px}}
+</style>
 </head>
 <body>
-<header><h1>理综学习通关</h1><p>基础诊断 · 新课跟进 · 每日任务 · 间隔复习</p></header>
-<main class="layout">
-  <aside class="panel"><h3>今日进度</h3><div id="overall"></div><h3>学科</h3><div id="subjects"></div></aside>
-  <section><div id="taskList"></div></section>
-</main>
+<header><h1>数学理综背诵通关</h1><p>先看知识点记忆，再录音回忆；录音可播放、下载并发给老师/助手核对。</p></header>
+<main class="layout"><aside class="panel"><b>学科与进度</b><div id="subjects"></div><div id="overall" class="muted" style="margin-top:14px"></div></aside><section><div class="howto"><b>使用方法</b><br>先记忆卡片内容 → 合上/遮住内容 → 点“开始录音”背诵 → 停止后播放自查并下载录音。将录音文件作为附件发到对话中，我可以按卡片逐条指出正确、遗漏或错误。此版本不会虚称已自动听懂或评分。</div><div id="cards"></div></section></main>
 <script src="app.js"></script>
-</body>
-</html>
+</body></html>
